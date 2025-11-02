@@ -11,7 +11,7 @@ OBS_02 : Siga o padrão da função 'lista_flatpaks' e coloque mais flatpaks na 
 versao="1.0"
 
 # Versionamento
-if [ $1 = "--version" -o $1 = "-V" ]; then
+if [ $# -eq 1 ] && [ $1 = "--version" -o $1 = "-V" ]; then
     echo "Versão : $versao"
     exit 1
 fi
