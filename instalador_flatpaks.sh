@@ -136,6 +136,7 @@ function lista_flatpaks(){
     "com.rtosta.zapzap" "Whatapp Aplicativo" off \
     "org.gnome.Evince" "Visualizador de PDF do Gnome" off \
     "org.gnome.Boxes" "Virtualizador de Sistemas" off \
+	"com.github.unrud.VideoDownloader" "Download web videos" off \
 
     )
     echo $flatpaks
