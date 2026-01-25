@@ -139,12 +139,20 @@ echo "2. Instalar no systemd --user."
 echo -e "3. Remover do systemd --user.\n"
 read -p "Digite uma escolha : " escolha
 
-case "$escolha" in
-    1) eval "$texto" ;;
-    2) instalar ;;
-    3) remover ;;
-    *) echo "Opção \"$escolha\" inválida!" ;;
-esac
+steam="$HOME/.var/app/com.valvesoftware.Steam/"
+steam+=".local/share/applications"
+
+if [ -d "$steam" ]; then
+    case "$escolha" in
+        1) eval "$texto" ;;
+        2) instalar ;;
+        3) remover ;;
+        *) echo "Opção \"$escolha\" inválida!" ;;
+    esac
+else
+    echo "Verifique se o steam está instalado via flatpak."
+    exit 2
+fi
 
 
 
