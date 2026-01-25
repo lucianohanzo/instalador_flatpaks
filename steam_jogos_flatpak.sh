@@ -120,9 +120,6 @@ function remover(){
     local path="$HOME/.config/systemd/user/steam_jogos_flatpak.path"
     local servico="$HOME/.config/systemd/user/steam_jogos_flatpak.service"
     local script="$HOME/.local/bin/steam_jogos_flatpak.sh"
-    local pasta_nova="$HOME/.config/systemd/user/multi-user.target.wants"
-
-    [ -d "$pasta_nova" ] && rm -r "$pasta_nova"
 
     [ -f "$path" ]    && rm "$path"
     [ -f "$servico" ] && rm "$servico"
