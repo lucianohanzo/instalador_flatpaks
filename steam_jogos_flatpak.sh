@@ -108,6 +108,12 @@ WantedBy=multi-user.target"
     systemctl --user daemon-reload
     systemctl --user enable --now steam_jogos_flatpak.path
 
+    function ativador(){
+        touch "$pasta_steam/ativado.txt" ; sleep 1
+        rm "$pasta_steam/ativado.txt"
+    }
+
+    ativador
 }
 
 function remover(){
@@ -126,6 +132,10 @@ function remover(){
     [ -f "$script" ]  && rm "$script"
 
     systemctl --user daemon-reload
+    
+    rm $HOME/.local/share/applications/jogos_steam/*
+    update-desktop-database $HOME/.local/share/applications
+    
 }
 
 
